@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ErdmännchenRevier</title><meta name="description" content="Das tierische Logikrätsel – ohne Anmeldung.">
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#25384e;background:#f3f0ea;--ink:#25384e;--accent:#243850;--paper:#fffdfa;--line:#dedbd4;--shadow:0 5px 20px rgba(40,49,52,.055)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f3f0ea;color:var(--ink)}button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}.shell{width:min(1120px,100%);margin:auto;padding:0 16px 30px}.top{margin:0 -16px;padding:17px 20px;min-height:83px;border-bottom:1px solid #e2ddd5;background:#f4f1eb;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-size:clamp(24px,4vw,34px);font-weight:780;letter-spacing:-.8px}.brand span{color:#8b6a3e}.muted{color:#6e7881;font-size:14px}.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:end;margin:15px 0 13px}.control{display:grid;gap:5px;font-size:14px;font-weight:650}button,select{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:9px 13px}.primary{background:var(--accent);border-color:var(--accent);color:white}.primary:hover{background:#314c69}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.55fr);gap:16px;align-items:start}.panel{border:1px solid #e1ddd3;background:var(--paper);border-radius:22px;box-shadow:var(--shadow);padding:18px}.gamehead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:13px}.status{font-weight:700;line-height:1.35}.timer{font-variant-numeric:tabular-nums;color:#6e7881}.boardwrap{display:grid;place-items:center}.board{width:min(100%,620px);display:grid;user-select:none;touch-action:manipulation;border:3px solid #25384e;border-radius:12px;overflow:hidden;background:#fff}.cell{position:relative;display:grid;place-items:center;aspect-ratio:1;border:1px solid rgba(37,56,78,.2);padding:0;background:var(--region);font-size:clamp(18px,5.4vw,38px)}.cell:focus-visible{z-index:3;outline:4px solid rgba(36,56,80,.35);outline-offset:-4px}.cell.bt{border-top:3px solid #25384e}.cell.br{border-right:3px solid #25384e}.cell.bb{border-bottom:3px solid #25384e}.cell.bl{border-left:3px solid #25384e}.cell.bad{animation:shake .22s ease;background:#f5b5ad!important}.cell.fixed::after{content:"";position:absolute;inset:5px;border:2px solid rgba(37,56,78,.18);border-radius:9px}.cross{font-size:70%;font-weight:700;color:rgba(37,56,78,.55)}.meerkat{width:72%;height:72%;filter:drop-shadow(0 2px 1px rgba(0,0,0,.12))}.toolrow{display:flex;justify-content:center;gap:9px;margin-top:14px;flex-wrap:wrap}.tool.active{background:#e8e1d6;border-color:#8b6a3e;box-shadow:inset 0 0 0 1px #8b6a3e}.miniheading{font-weight:780;font-size:17px;margin-bottom:10px}.rulelist{margin:0;padding-left:20px;line-height:1.55}.metric{display:flex;justify-content:space-between;border-top:1px solid #ebe7df;padding:10px 0}.metric strong{font-variant-numeric:tabular-nums}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.note{font-size:13px;color:#6e7881;line-height:1.45}.success{background:#e5f1e7!important}.footer{text-align:center;color:#7a817f;font-size:13px;margin:18px 0}details{margin-top:16px}summary{cursor:pointer;font-weight:700}@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cell{font-size:clamp(18px,7vw,36px)}}
+@media(max-width:520px){.shell{padding:0 8px 24px}.top{margin:0 -8px;padding:14px 12px}.top .muted{font-size:12px}.panel{padding:10px 7px;border-radius:17px}.controls{gap:7px}.control{flex:1;min-width:135px}select,.controls button{width:100%}.side{grid-template-columns:1fr}.board{border-radius:8px}.cell.bt{border-top-width:2px}.cell.br{border-right-width:2px}.cell.bb{border-bottom-width:2px}.cell.bl{border-left-width:2px}}
+.cell{border-radius:0;min-height:0;min-width:0}
+.region-label{position:absolute;top:3px;left:4px;line-height:1;font-size:clamp(10px,2.4vw,14px);font-weight:750;color:#182536;z-index:1}
+.cell.bad{box-shadow:inset 0 0 0 3px #a50e21;background:var(--region)!important}
+.cell.success{background:var(--region)!important}
+.board.solved{box-shadow:0 0 0 3px #37724d}
+.puzzle-meta{margin:0 0 10px}
+.stats-detail{margin-top:16px}
+.stats-detail h2{margin:0}
+.stats-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.stats-table{width:100%;margin-top:12px;border-collapse:collapse;font-size:clamp(12px,3vw,16px)}
+.stats-table th,.stats-table td{padding:9px 5px;text-align:right;border-bottom:1px solid #ebe7df;font-variant-numeric:tabular-nums}
+.stats-table th:first-child{text-align:left}
+</style></head><body><main class="shell">
+<header class="top"><div><div class="brand">Erdmännchen<span>Revier</span></div><div class="muted">Das tierische Logikrätsel · ohne Anmeldung</div></div><button id="rulesBtn">Spielregeln</button></header>
+<section class="controls"><label class="control">Schwierigkeit<select id="difficulty"><option value="easy">Leicht · 5 × 5</option><option value="medium">Mittel · 6 × 6</option><option value="hard">Schwer · 7 × 7</option><option value="expert">Experte · 8 × 8</option><option value="master">Meister · 9 × 9</option></select></label><label class="control">Spielmodus<select id="gameMode"><option value="free">Freies Spiel</option><option value="daily">Tagesrätsel</option></select></label><button class="primary" id="newGame">Neues Spiel</button><button id="restart">Neu starten</button></section>
+<div class="layout"><section class="panel"><div class="gamehead"><div class="status" id="status" role="status">Setzen Sie in jedes Revier ein Erdmännchen.</div><div class="timer" id="timer">00:00</div></div><p class="muted puzzle-meta" id="puzzleMeta"></p><div class="boardwrap"><div class="board" id="board" aria-label="Spielfeld"></div></div><div class="toolrow"><button class="tool active" data-tool="cross">✕ Ausschließen</button><button class="tool" data-tool="meerkat">🦦 Erdmännchen</button><button id="undo">Rückgängig</button><button id="hint">Hinweis</button></div><p class="note" style="text-align:center">Wählen Sie ✕ oder Erdmännchen und tippen Sie anschließend auf ein Feld.</p></section>
+<aside class="side"><section class="panel"><div class="miniheading">Spielregeln</div><ul class="rulelist"><li>Ein Erdmännchen je Zeile</li><li>Ein Erdmännchen je Spalte</li><li>Ein Erdmännchen je farbigem Revier</li><li>Erdmännchen dürfen sich nicht berühren – auch nicht diagonal</li></ul></section><section class="panel"><div class="miniheading">Ihre Statistik</div><div class="metric"><span>Abschlüsse insgesamt</span><strong id="won">0</strong></div><div class="metric"><span>Bestzeit dieser Stufe</span><strong id="best">–</strong></div><div class="metric"><span>Hinweise</span><strong id="hints">0</strong></div><div class="actions"><button id="resetStats">Statistik zurücksetzen</button></div></section></aside></div>
+<section class="panel stats-detail" aria-labelledby="statsTitle">
+  <div class="stats-heading">
+    <h2 class="miniheading" id="statsTitle">Statistik nach Schwierigkeit</h2>
+    <label class="control">Spielmodus der Statistik
+      <select id="statsMode">
+        <option value="free">Freies Spiel</option>
+        <option value="daily">Tagesrätsel</option>
+      </select>
+    </label>
+  </div>
+  <table class="stats-table">
+    <thead><tr><th scope="col">Stufe</th><th scope="col">Rätsel gelöst</th><th scope="col">Bestzeit</th><th scope="col">Ø Zeit</th></tr></thead>
+    <tbody id="statsRows"></tbody>
+  </table>
+  <p class="note">Jedes Muster zählt in diesem Modus einmal. Für Bestzeit und Durchschnitt zählen alle Abschlüsse, auch Wiederholungen. Die Aufschlüsselung beginnt mit Version 0.4.</p>
+</section>
+<details id="rules"><summary>Ausführliche Anleitung</summary><section class="panel" style="margin-top:10px"><p>Jede Zeile, jede Spalte und jedes farbige Revier benötigt genau ein Erdmännchen. Dunkle Linien trennen die Reviere. Gleiche Buchstaben gehören zum selben Revier. Zwei Erdmännchen dürfen weder nebeneinander noch diagonal zueinander stehen.</p><p><strong>Leicht</strong> startet mit einem gesetzten Erdmännchen und zeigt Konflikte sofort. Ab <strong>Schwer</strong> lösen Sie ohne Vorgabe. Bei Experte und Meister werden Konflikte beim Setzen des letzten Erdmännchens geprüft.</p><p>„Neues Spiel“ wechselt im freien Spiel das Muster. „Neu starten“ setzt das aktuelle Rätsel zurück. Pro Stufe stehen 365 Muster bereit. Im Tagesmodus zählt das Datum in Deutschland. Erst nach 365 Tagen wiederholt sich ein Tagesrätsel derselben Stufe.</p><p>Die Statistik und die zuletzt gewählte Rätselnummer pro Stufe bleiben in diesem Browser gespeichert.</p></section></details><p class="footer">ErdmännchenRevier · Version 0.5 · ohne Anmeldung</p>
+</main>
+<script src="puzzles.js?v=0.5"></script>
+<script>
+const regionColors = ['#93c5ef', '#f4cb69', '#86ce9c', '#ec9cba', '#bca7e5', '#efa976', '#76caca', '#e3e3da', '#e78677'];
+const regionLabels = 'ABCDEFGHI';
+const berlinDate = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'});
+const freeIndexKey = 'erdmaennchenRevierFreeIndices';
+const freeIndices = Object.fromEntries(Object.keys(PUZZLES).map(level => [level, 0]));
+try {
+  const savedIndices = JSON.parse(localStorage.getItem(freeIndexKey));
+  for (const [level, bank] of Object.entries(PUZZLES)) {
+    const index = savedIndices?.[level];
+    if (Number.isInteger(index) && index >= 0 && index < bank.length) freeIndices[level] = index;
+  }
+} catch {
+  // Das freie Spiel funktioniert auch ohne gespeicherte Rätselnummer.
+}
+const icon=()=>`<svg class="meerkat" viewBox="0 0 80 96" aria-hidden="true"><ellipse cx="40" cy="61" rx="20" ry="29" fill="#b58a57"/><ellipse cx="40" cy="30" rx="23" ry="22" fill="#c79b64"/><circle cx="18" cy="23" r="8" fill="#9c744b"/><circle cx="62" cy="23" r="8" fill="#9c744b"/><ellipse cx="40" cy="34" rx="15" ry="13" fill="#e2bd85"/><ellipse cx="31" cy="26" rx="5" ry="6" fill="#3b3028"/><ellipse cx="49" cy="26" rx="5" ry="6" fill="#3b3028"/><circle cx="30" cy="24" r="1.5" fill="white"/><circle cx="48" cy="24" r="1.5" fill="white"/><path d="M36 35 Q40 39 44 35 Q40 32 36 35" fill="#46372e"/><path d="M34 43 Q40 47 46 43" fill="none" stroke="#5d4434" stroke-width="2" stroke-linecap="round"/><path d="M27 57 Q18 72 26 82M53 57 Q62 72 54 82" fill="none" stroke="#8e6845" stroke-width="7" stroke-linecap="round"/><path d="M29 70 Q40 76 51 70" fill="none" stroke="#715139" stroke-width="3" opacity=".55"/></svg>`;
+let difficulty='easy',puzzle,cells=[],tool='cross',history=[],started=Date.now(),tick,finished=false;
+const $=id=>document.getElementById(id); const key='erdmaennchenRevierStats';
+const levelNames = {easy: 'Leicht', medium: 'Mittel', hard: 'Schwer', expert: 'Experte', master: 'Meister'};
+const statsNumber = new Intl.NumberFormat('de-DE');
+function stats() {
+  const defaults = {played: 0, won: 0, best: {}, hints: 0, breakdown: {}};
+  try {
+    return {...defaults, ...JSON.parse(localStorage.getItem(key))};
+  } catch {
+    return defaults;
+  }
+}
+function saveStats(s) {
+  localStorage.setItem(key, JSON.stringify(s));
+  renderStats();
+}
+function initial(){const a=Array(puzzle.n*puzzle.n).fill(0);if(difficulty==='easy')a[puzzle.solution[0]]=2;return a}
+function loadPuzzle(advance = false) {
+  const bank = PUZZLES[difficulty];
+  const daily = $('gameMode').value === 'daily';
+  const date = berlinDate.format(new Date());
+  if (advance && !daily) {
+    freeIndices[difficulty] = (freeIndices[difficulty] + 1) % bank.length;
+    try {
+      localStorage.setItem(freeIndexKey, JSON.stringify(freeIndices));
+    } catch {
+      // Die Reihenfolge bleibt für diese Sitzung erhalten.
+    }
+  }
+  const day = Date.parse(date) / 86400000;
+  const index = daily ? day % bank.length : freeIndices[difficulty];
+  const [rows, solution] = bank[index];
+  puzzle = {n: rows.length, regions: Array.from(rows.join(''), Number), solution, index, mode: daily ? 'daily' : 'free'};
+  $('newGame').hidden = daily;
+  $('puzzleMeta').textContent = daily
+    ? 'Tagesrätsel · ' + date.split('-').reverse().join('.')
+    : `Freies Spiel · Rätsel ${index + 1} von ${bank.length}`;
+  restartPuzzle();
+}
+
+function restartPuzzle() {
+  cells = initial();
+  history = [];
+  finished = false;
+  started = Date.now();
+  clearInterval(tick);
+  tick = setInterval(renderTime, 1000);
+  renderTime();
+  $('status').textContent = 'Setzen Sie in jedes Revier ein Erdmännchen.';
+  render();
+}
+function renderTime(){if(!finished){const s=Math.floor((Date.now()-started)/1000);$('timer').textContent=fmt(s)}}function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function fixed(i){return difficulty==='easy'&&i===puzzle.solution[0]}
+function render() {
+  const board = $('board');
+  const n = puzzle.n;
+  board.style.gridTemplateColumns = `repeat(${n}, minmax(0, 1fr))`;
+  board.classList.toggle('solved', finished);
+  board.replaceChildren();
+  cells.forEach((value, i) => {
+    const row = Math.floor(i / n);
+    const col = i % n;
+    const region = puzzle.regions[i];
+    const label = regionLabels[region];
+    const cell = document.createElement('button');
+    cell.className = 'cell';
+    cell.style.setProperty('--region', regionColors[region]);
+    if (row === 0 || puzzle.regions[i - n] !== region) cell.classList.add('bt');
+    if (col === n - 1 || puzzle.regions[i + 1] !== region) cell.classList.add('br');
+    if (row === n - 1 || puzzle.regions[i + n] !== region) cell.classList.add('bb');
+    if (col === 0 || puzzle.regions[i - 1] !== region) cell.classList.add('bl');
+    if (fixed(i)) cell.classList.add('fixed');
+    const state = value === 2 ? (fixed(i) ? 'vorgegebenes Erdmännchen' : 'Erdmännchen') : value === 1 ? 'ausgeschlossen' : 'frei';
+    cell.setAttribute('aria-label', `Zeile ${row + 1}, Spalte ${col + 1}, Revier ${label}, ${state}`);
+    const piece = value === 2 ? icon() : value === 1 ? '<span class="cross">✕</span>' : '';
+    cell.innerHTML = `<span class="region-label" aria-hidden="true">${label}</span>${piece}`;
+    cell.onclick = () => place(i);
+    board.appendChild(cell);
+  });
+}
+function place(i){if(finished||fixed(i))return;history.push(cells.slice());cells[i]=tool==='meerkat'?(cells[i]===2?0:2):(cells[i]===1?0:1);render();if(difficulty!=='expert' && difficulty!=='master')markConflicts();checkWin()}
+function conflicts(){const cats=cells.map((v,i)=>v===2?i:-1).filter(i=>i>=0),bad=new Set(),n=puzzle.n;for(let a=0;a<cats.length;a++)for(let b=a+1;b<cats.length;b++){const i=cats[a],j=cats[b],r1=Math.floor(i/n),r2=Math.floor(j/n),c1=i%n,c2=j%n;if(r1===r2||c1===c2||puzzle.regions[i]===puzzle.regions[j]||(Math.abs(r1-r2)<=1&&Math.abs(c1-c2)<=1)){bad.add(i);bad.add(j)}}return bad}
+function markConflicts(){const bad=conflicts();[...$('board').children].forEach((x,i)=>x.classList.toggle('bad',bad.has(i)));if(bad.size)$('status').textContent='Diese Erdmännchen stehen zu dicht beieinander.'}
+function checkWin() {
+  const placed = cells.filter(value => value === 2).length;
+  if (placed !== puzzle.n) return;
+  if (conflicts().size) {
+    markConflicts();
+    $('status').textContent = 'Noch nicht richtig – prüfen Sie die markierten Felder.';
+    return;
+  }
+  const seconds = Math.floor((Date.now() - started) / 1000);
+  finished = true;
+  clearInterval(tick);
+  $('board').classList.add('solved');
+  $('status').textContent = `Geschafft! Das Revier ist in ${fmt(seconds)} gelöst.`;
+
+  const summary = stats();
+  summary.played++;
+  summary.won++;
+  summary.best[difficulty] = Math.min(summary.best[difficulty] ?? Infinity, seconds);
+  const byMode = summary.breakdown[puzzle.mode] ??= {};
+  const entry = byMode[difficulty] ??= {solved: {}, completions: 0, totalSeconds: 0, bestSeconds: null};
+  entry.solved[puzzle.index] = true;
+  entry.completions++;
+  entry.totalSeconds += seconds;
+  entry.bestSeconds = Math.min(entry.bestSeconds ?? Infinity, seconds);
+  saveStats(summary);
+}
+function giveHint(){if(finished)return;const candidates=puzzle.solution.map((c,r)=>r*puzzle.n+c).filter(i=>cells[i]!==2);if(!candidates.length)return;const i=candidates[0];history.push(cells.slice());cells[i]=2;const s=stats();s.hints++;saveStats(s);$('status').textContent='Ein passendes Feld wurde für Sie eingesetzt.';render();checkWin()}
+function renderStats() {
+  const summary = stats();
+  $('won').textContent = statsNumber.format(summary.won);
+  $('hints').textContent = statsNumber.format(summary.hints);
+  const best = summary.best[difficulty];
+  $('best').textContent = best == null ? '–' : fmt(best);
+
+  const modeStats = summary.breakdown[$('statsMode').value];
+  const rows = Object.entries(levelNames).map(([level, name]) => {
+    const entry = modeStats?.[level];
+    const solved = Object.keys(entry?.solved ?? {}).length;
+    const values = [
+      name,
+      `${statsNumber.format(solved)} / ${statsNumber.format(PUZZLES[level].length)}`,
+      entry ? fmt(entry.bestSeconds) : '–',
+      entry?.completions ? fmt(Math.round(entry.totalSeconds / entry.completions)) : '–'
+    ];
+    const row = document.createElement('tr');
+    values.forEach((value, index) => {
+      const cell = document.createElement(index === 0 ? 'th' : 'td');
+      if (index === 0) cell.scope = 'row';
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
+    return row;
+  });
+  $('statsRows').replaceChildren(...rows);
+}
+$('statsMode').onchange = renderStats;
+document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x===b))});
+$('difficulty').onchange = e => {
+  difficulty = e.target.value;
+  loadPuzzle();
+  renderStats();
+};
+$('gameMode').onchange = () => loadPuzzle();
+$('newGame').onclick = () => loadPuzzle(true);
+$('restart').onclick = restartPuzzle;
+$('undo').onclick=()=>{if(history.length&&!finished){cells=history.pop();$('status').textContent='Letzter Zug zurückgenommen.';render()}};$('hint').onclick=giveHint;$('rulesBtn').onclick=()=>{$('rules').open=true;$('rules').scrollIntoView({behavior:'smooth'})};$('resetStats').onclick=()=>{if(confirm('Statistik wirklich zurücksetzen?')){localStorage.removeItem(key);renderStats()}};
+loadPuzzle();
+renderStats();
+</script></body></html>
